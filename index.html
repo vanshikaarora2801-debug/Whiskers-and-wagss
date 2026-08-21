@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Whiskers & Wags | Premier Pet Shop, Spa Grooming & Veterinary Care</title>
+  <meta name="description" content="Whiskers & Wags is your premier pet care destination. Discover premium organic pet food, toys, luxury spa grooming, veterinary health checks, daycare, and positive training.">
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#fff7ed',
+              100: '#ffedd5',
+              200: '#fed7aa',
+              300: '#fdba74',
+              400: '#fb923c',
+              500: '#f97316',
+              600: '#ea580c',
+              700: '#c2410c',
+              800: '#9a3412',
+              900: '#7c2d12',
+            },
+            tealbrand: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              600: '#0d9488',
+              700: '#0f766e',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+  
+  <!-- Favicon Emoji -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐾</text></svg>">
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-orange-500 selection:text-white">
+
+  <!-- =========================================================================
+       TOP ANNOUNCEMENT BAR
+       ========================================================================= -->
+  <div class="bg-slate-900 text-white text-xs py-2 px-4 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <span class="bg-orange-600 text-white font-bold px-2 py-0.5 rounded text-[10px] uppercase tracking-wider animate-pulse">Special Offer</span>
+        <span>Use coupon <strong class="text-orange-400 font-mono tracking-wider">PAWSOME15</strong> for 15% off your first order!</span>
+      </div>
+      <div class="flex items-center gap-4 text-slate-300">
+        <span class="flex items-center gap-1">📍 <span>104 Paws Blvd, Greenfield</span></span>
+        <span class="hidden md:inline">⏰ <span>Open Today: 8:00 AM - 8:00 PM</span></span>
+        <a href="tel:5559447537" class="text-orange-400 hover:text-orange-300 font-bold flex items-center gap-1">
+          <span>🚨 24/7 Vet Line:</span> <span>(555) 944-7537</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MAIN NAVIGATION HEADER
+       ========================================================================= -->
+  <header class="sticky top-0 z-40 nav-glass border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-4">
+        
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-3 group flex-shrink-0">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-orange-600 to-amber-500 flex items-center justify-center text-white text-2xl shadow-cute group-hover:scale-105 transition-transform">
+            🐾
+          </div>
+          <div>
+            <div class="font-heading text-2xl font-bold tracking-tight text-slate-900 flex items-center gap-1">
+              Whiskers <span class="text-orange-600">&</span> Wags
+            </div>
+            <div class="text-[10px] font-bold tracking-widest text-slate-600 uppercase">Pet Boutique & Wellness Care</div>
+          </div>
+        </a>
+
+        <!-- Desktop Search Bar -->
+        <div class="hidden lg:flex flex-1 max-w-md mx-4">
+          <div class="relative w-full">
+            <input 
+              type="text" 
+              id="global-search-input"
+              placeholder="Search kibble, organic treats, spa grooming, beds, toys..." 
+              class="w-full pl-11 pr-4 py-2.5 bg-slate-100/90 border border-slate-200 rounded-full text-xs font-medium focus:outline-none focus:ring-2 focus:ring-orange-500 focus:bg-white transition-all">
+            <div class="absolute left-4 top-3 text-slate-600">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden xl:flex items-center gap-6 text-sm font-semibold text-slate-700">
+          <a href="#services-section" class="hover:text-orange-600 transition-colors">Services & Spa</a>
+          <a href="#shop-section" class="hover:text-orange-600 transition-colors">Pet Shop</a>
+          <a href="javascript:void(0)" onclick="UI.startQuiz()" class="text-teal-700 hover:text-teal-800 flex items-center gap-1 font-bold">
+            <span>✨ Pet Care Quiz</span>
+          </a>
+          <a href="#adoption-section" class="hover:text-orange-600 transition-colors">Adopt a Pet</a>
+          <a href="#reviews-section" class="hover:text-orange-600 transition-colors">Reviews</a>
+          <a href="#blog-section" class="hover:text-orange-600 transition-colors">Pet Care Guides</a>
+        </nav>
+
+        <!-- Right Quick Action CTAs -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          
+          <!-- Book Appointment Button -->
+          <button 
+            type="button" 
+            onclick="UI.openBookingModal()"
+            class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 bg-teal-700 hover:bg-teal-800 text-white rounded-xl text-xs font-bold uppercase tracking-wider shadow-sm transition-all active:scale-95">
+            <span>📅 Book Care</span>
+          </button>
+
+          <!-- Wishlist Button -->
+          <button 
+            type="button" 
+            onclick="UI.openDrawer('wishlist-drawer')"
+            class="relative w-11 h-11 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-700 flex items-center justify-center transition-all"
+            title="View Wishlist">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+            <span class="wishlist-count-badge hidden absolute -top-1.5 -right-1.5 w-5 h-5 bg-rose-500 text-white rounded-full text-[10px] font-bold flex items-center justify-center shadow-sm">0</span>
+          </button>
+
+          <!-- Shopping Cart Button -->
+          <button 
+            type="button" 
+            onclick="UI.openDrawer('cart-drawer')"
+            class="relative w-11 h-11 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-600 flex items-center justify-center transition-all"
+            title="View Cart">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+            <span class="cart-count-badge hidden absolute -top-1.5 -right-1.5 w-5 h-5 bg-orange-600 text-white rounded-full text-[10px] font-bold flex items-center justify-center shadow-sm">0</span>
+          </button>
+
+          <!-- Mobile Hamburger Toggle -->
+          <button 
+            type="button" 
+            id="mobile-menu-toggle-btn"
+            class="xl:hidden w-11 h-11 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Mobile Search Bar (under header on small screens) -->
+      <div class="lg:hidden pb-3 pt-1">
+        <div class="relative w-full">
+          <input 
+            type="text" 
+            id="mobile-search-input"
+            placeholder="Search products or services..." 
+            class="w-full pl-10 pr-4 py-2 bg-slate-100 border border-slate-200 rounded-full text-xs font-medium focus:outline-none focus:ring-2 focus:ring-orange-500">
+          <div class="absolute left-3.5 top-2.5 text-slate-600">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       HERO SECTION
+       ========================================================================= -->
+  <section class="hero-gradient pt-8 pb-16 md:pt-14 md:pb-24 border-b border-orange-100 overflow-hidden relative">
+    
+    <!-- Decorative background elements -->
+    <div class="absolute top-12 left-10 text-orange-200 text-6xl select-none pointer-events-none opacity-40 animate-float">🐾</div>
+    <div class="absolute bottom-10 right-10 text-teal-200 text-7xl select-none pointer-events-none opacity-40 animate-float" style="animation-delay: 2s;">🦴</div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        
+        <!-- Left Hero Copy -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          
+          <div class="inline-flex items-center gap-2 bg-white/90 backdrop-blur border border-orange-200 px-4 py-1.5 rounded-full text-xs font-bold text-orange-700 shadow-sm">
+            <span>✨ Complete Pet Boutique & Medical Wellness Suite</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.1]">
+            Where Happy <span class="text-orange-600 underline decoration-amber-400 decoration-wavy">Tails</span> & Gentle <span class="text-teal-600">Purrs</span> Begin!
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            Welcome to Whiskers & Wags! From organic grain-free nutrition and veterinarian-approved healthcare to luxury blueberry spa grooming and interactive behavioral training — we treat your pets like our own beloved family.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
+            <a 
+              href="#shop-section"
+              class="px-7 py-3.5 bg-orange-600 hover:bg-orange-700 text-white text-sm font-bold uppercase tracking-wider rounded-2xl shadow-cute hover:shadow-xl transition-all active:scale-95 flex items-center gap-2">
+              <span>Explore Pet Shop</span>
+              <span>🛍️</span>
+            </a>
+            <button 
+              type="button"
+              onclick="UI.openBookingModal()"
+              class="px-7 py-3.5 bg-white hover:bg-slate-50 text-slate-800 border-2 border-slate-200 hover:border-teal-500 text-sm font-bold uppercase tracking-wider rounded-2xl shadow-sm hover:shadow-md transition-all active:scale-95 flex items-center gap-2">
+              <span>Book Spa & Vet Care</span>
+              <span>✂️</span>
+            </button>
+            <button 
+              type="button"
+              onclick="UI.startQuiz()"
+              class="px-5 py-3.5 bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 text-xs font-bold rounded-2xl transition-all flex items-center gap-2">
+              <span>Take Pet Quiz</span>
+              <span>✨</span>
+            </button>
+          </div>
+
+          <!-- Quick Pet Type Switcher -->
+          <div class="pt-6 border-t border-orange-200/60">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-600 block mb-3">Quick Filter by Pet Category:</span>
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2">
+              <button data-hero-species="dog" class="px-3.5 py-1.5 rounded-full bg-white hover:bg-orange-600 hover:text-white border border-slate-200 text-xs font-bold text-slate-700 shadow-sm transition-all flex items-center gap-1.5">🐶 Dogs</button>
+              <button data-hero-species="cat" class="px-3.5 py-1.5 rounded-full bg-white hover:bg-orange-600 hover:text-white border border-slate-200 text-xs font-bold text-slate-700 shadow-sm transition-all flex items-center gap-1.5">🐱 Cats</button>
+              <button data-hero-species="bird" class="px-3.5 py-1.5 rounded-full bg-white hover:bg-orange-600 hover:text-white border border-slate-200 text-xs font-bold text-slate-700 shadow-sm transition-all flex items-center gap-1.5">🦜 Birds</button>
+              <button data-hero-species="small" class="px-3.5 py-1.5 rounded-full bg-white hover:bg-orange-600 hover:text-white border border-slate-200 text-xs font-bold text-slate-700 shadow-sm transition-all flex items-center gap-1.5">🐹 Small Pets</button>
+              <button data-hero-species="aquatic" class="px-3.5 py-1.5 rounded-full bg-white hover:bg-orange-600 hover:text-white border border-slate-200 text-xs font-bold text-slate-700 shadow-sm transition-all flex items-center gap-1.5">🐠 Fish & Reptiles</button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Hero Visual Showcase -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative mx-auto max-w-md">
+            
+            <!-- Main Hero Card -->
+            <div class="bg-white rounded-3xl p-4 shadow-xl border border-orange-100 overflow-hidden relative">
+              <div class="rounded-2xl overflow-hidden aspect-[4/3] relative">
+                <img 
+                  src="https://images.unsplash.com/photo-1548767797-d8c844163c4c?auto=format&fit=crop&w=800&q=80" 
+                  alt="Happy Golden Dog and Kitten cuddling" 
+                  class="w-full h-full object-cover">
+                <div class="absolute bottom-3 left-3 bg-slate-900/80 backdrop-blur text-white px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5">
+                  <span>⭐ 4.9/5 Rating</span>
+                  <span class="text-slate-400">•</span>
+                  <span>10,000+ Happy Pets</span>
+                </div>
+              </div>
+
+              <div class="pt-4 px-2 flex items-center justify-between">
+                <div>
+                  <h3 class="font-bold text-slate-900 text-base">Fear-Free Luxury Care</h3>
+                  <p class="text-xs text-slate-600">Certified Groomers & Licensed Veterinarians</p>
+                </div>
+                <button onclick="UI.openBookingModal()" class="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold uppercase tracking-wider rounded-xl shadow-cute">
+                  Book Visit
+                </button>
+              </div>
+            </div>
+
+            <!-- Floating Trust Badges -->
+            <div class="absolute -bottom-6 -left-6 bg-white p-3 rounded-2xl shadow-lg border border-slate-100 flex items-center gap-3 animate-float hidden sm:flex">
+              <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center text-xl">
+                🛡️
+              </div>
+              <div class="text-left">
+                <div class="text-xs font-bold text-slate-900">100% Non-Toxic</div>
+                <div class="text-[10px] text-slate-600 font-medium">Vet-Approved Guarantee</div>
+              </div>
+            </div>
+
+            <div class="absolute -top-4 -right-4 bg-white p-3 rounded-2xl shadow-lg border border-slate-100 flex items-center gap-3 hidden sm:flex">
+              <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl">
+                🚚
+              </div>
+              <div class="text-left">
+                <div class="text-xs font-bold text-slate-900">Free Pet Delivery</div>
+                <div class="text-[10px] text-slate-600 font-medium">On orders over $49</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       VALUE PROPOSITIONS BANNER
+       ========================================================================= -->
+  <section class="bg-white py-8 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center text-2xl flex-shrink-0">
+            📦
+          </div>
+          <div>
+            <h4 class="font-bold text-slate-900 text-sm">Free Express Shipping</h4>
+            <p class="text-xs text-slate-600">On all orders over $49</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-2xl flex-shrink-0">
+            🩺
+          </div>
+          <div>
+            <h4 class="font-bold text-slate-900 text-sm">Veterinary Approved</h4>
+            <p class="text-xs text-slate-600">100% safe & certified diets</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-2xl flex-shrink-0">
+            ✂️
+          </div>
+          <div>
+            <h4 class="font-bold text-slate-900 text-sm">Fear-Free Spa & Grooming</h4>
+            <p class="text-xs text-slate-600">Gentle handling & spa baths</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl flex-shrink-0">
+            📞
+          </div>
+          <div>
+            <h4 class="font-bold text-slate-900 text-sm">24/7 Pet Helpline</h4>
+            <p class="text-xs text-slate-600">Always here for your questions</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SERVICES & PET CARE SECTION
+       ========================================================================= -->
+  <section id="services-section" class="py-16 md:py-24 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-bold uppercase tracking-widest text-teal-700 bg-teal-100 px-3.5 py-1 rounded-full">Complete Care Services</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3 mb-4">
+          World-Class Care For Every Stage of Your Pet's Life
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+          From award-winning coat styling and wellness exams to luxury vacation boarding and positive training, our certified specialists are committed to pet happiness and health.
+        </p>
+      </div>
+
+      <!-- Services Grid -->
+      <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Rendered dynamically by UI.renderServices() -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       INTERACTIVE PET CARE QUIZ PROMO BANNER
+       ========================================================================= -->
+  <section class="py-12 bg-slate-900 text-white relative overflow-hidden">
+    <div class="absolute -right-10 -bottom-10 opacity-10 text-9xl select-none">🐾</div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="flex flex-col lg:flex-row items-center justify-between gap-8 bg-gradient-to-r from-orange-600/30 to-teal-600/30 p-8 sm:p-12 rounded-3xl border border-slate-700">
+        <div class="space-y-3 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 bg-orange-500/20 text-orange-300 px-3 py-1 rounded-full text-xs font-bold">
+            <span>✨ 60-Second Interactive Matcher</span>
+          </div>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-white">Not Sure What Your Pet Needs?</h3>
+          <p class="text-slate-300 text-sm max-w-xl">
+            Take our quick quiz to get a personalized recommendation bundle of nutrition, enrichment toys, and grooming routines tailored to your pet's breed, age, and lifestyle!
+          </p>
+        </div>
+        <div class="flex-shrink-0">
+          <button 
+            type="button" 
+            onclick="UI.startQuiz()"
+            class="px-8 py-4 bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold uppercase tracking-wider rounded-2xl shadow-xl transition-all active:scale-95 flex items-center gap-2">
+            <span>Take Pet Matcher Quiz</span>
+            <span>🚀</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       E-COMMERCE PET PRODUCTS CATALOG SECTION
+       ========================================================================= -->
+  <section id="shop-section" class="py-16 md:py-24 bg-white border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-orange-600 bg-orange-50 px-3.5 py-1 rounded-full">Curated Pet Boutique</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3">
+            Premium Food, Toys, Beds & Gear
+          </h2>
+          <p class="text-slate-500 text-sm mt-1">100% non-toxic, vet-tested, and loved by pets everywhere.</p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <span id="products-count-badge" class="text-xs font-bold bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg border border-slate-200">
+            Loading Products...
+          </span>
+        </div>
+      </div>
+
+      <!-- Filters & Controls Bar -->
+      <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 mb-8 space-y-4">
+        
+        <!-- Species Tabs -->
+        <div>
+          <div class="text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Filter by Pet Type:</div>
+          <div id="species-filter-tabs" class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+            <!-- Rendered by UI.renderSpeciesTabs() -->
+          </div>
+        </div>
+
+        <!-- Category Pills & Sort/Price -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pt-4 border-t border-slate-200/80">
+          
+          <div class="flex-1">
+            <div class="text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Categories:</div>
+            <div id="category-filter-pills" class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+              <!-- Rendered by UI.renderCategoryPills() -->
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4">
+            
+            <!-- Price Slider -->
+            <div class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-slate-200 text-xs">
+              <span class="font-bold text-slate-600">Max Price:</span>
+              <input type="range" id="price-range-slider" min="10" max="200" step="5" value="200" class="w-24 accent-orange-600 cursor-pointer">
+              <span id="price-range-value" class="font-extrabold text-orange-600 w-10 text-right">$200</span>
+            </div>
+
+            <!-- Sort By Selector -->
+            <div class="flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-slate-200 text-xs">
+              <span class="font-bold text-slate-600">Sort:</span>
+              <select id="sort-products-select" class="bg-transparent font-bold text-slate-800 outline-none cursor-pointer">
+                <option value="popular">Most Popular</option>
+                <option value="rating">Highest Rated</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+              </select>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Products Grid -->
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <!-- Rendered dynamically by UI.renderProducts() -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       ADOPT A PET / FOREVER HOMES SECTION
+       ========================================================================= -->
+  <section id="adoption-section" class="py-16 md:py-24 bg-amber-50/50 border-t border-amber-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-bold uppercase tracking-widest text-rose-600 bg-rose-100 px-3.5 py-1 rounded-full">Forever Homes</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3 mb-4">
+          Meet Our Loving Rescue Friends Looking For A Family
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+          In partnership with local animal shelters, 100% of adoption inquiries go directly to giving these rescued companions a loving, safe forever home.
+        </p>
+      </div>
+
+      <!-- Adoptables Grid -->
+      <div id="adoptables-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Rendered dynamically by UI.renderAdoptables() -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       CUSTOMER TESTIMONIALS & REVIEWS SECTION
+       ========================================================================= -->
+  <section id="reviews-section" class="py-16 md:py-24 bg-white border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-bold uppercase tracking-widest text-teal-700 bg-teal-100 px-3.5 py-1 rounded-full">Happy Tails</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3 mb-4">
+          Loved By Over 10,000+ Pets and Their Parents
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          Read real stories from our community of dedicated dog lovers, cat cuddlers, and exotic pet owners.
+        </p>
+      </div>
+
+      <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Rendered dynamically by UI.renderReviews() -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       PET CARE GUIDES & BLOG SECTION
+       ========================================================================= -->
+  <section id="blog-section" class="py-16 md:py-24 bg-slate-50 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-orange-600 bg-orange-50 px-3.5 py-1 rounded-full">Pet Wellness Hub</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3">
+            Vet Advice & Pet Parenting Tips
+          </h2>
+          <p class="text-slate-500 text-sm mt-1">Science-backed nutritional guides, safety alerts, and training secrets.</p>
+        </div>
+      </div>
+
+      <div id="blog-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Rendered dynamically by UI.renderBlog() -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       CONTACT, LOCATION & STORE HOURS
+       ========================================================================= -->
+  <section id="contact-section" class="py-16 md:py-24 bg-white border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        
+        <!-- Left: Store Info & Emergency Details -->
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-teal-700 bg-teal-100 px-3.5 py-1 rounded-full">Visit Our Flagship Store</span>
+            <h2 class="text-3xl font-extrabold text-slate-900 mt-3">
+              We’d Love to Meet You & Your Furry Friends!
+            </h2>
+            <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+              Pets are always welcome in-store! Stop by for complimentary treat tasting, puppy weigh-ins, and free coat health consultations.
+            </p>
+          </div>
+
+          <div class="space-y-4 text-sm">
+            <div class="flex items-start gap-4 p-4 bg-slate-50 rounded-2xl border border-slate-200">
+              <span class="text-2xl">📍</span>
+              <div>
+                <strong class="block text-slate-900 font-bold">Store Location</strong>
+                <span class="text-slate-600">104 Paws Blvd, Greenfield Pet District, CA 90210</span>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4 p-4 bg-slate-50 rounded-2xl border border-slate-200">
+              <span class="text-2xl">⏰</span>
+              <div>
+                <strong class="block text-slate-900 font-bold">Store & Clinic Hours</strong>
+                <span class="text-slate-600 block">Monday - Saturday: 8:00 AM – 8:00 PM</span>
+                <span class="text-slate-600 block">Sunday: 9:00 AM – 6:00 PM</span>
+                <span class="text-emerald-700 font-bold text-xs mt-1 block">● Open Now for Pet Grooming & Shopping</span>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4 p-4 bg-rose-50 rounded-2xl border border-rose-200">
+              <span class="text-2xl">🚨</span>
+              <div>
+                <strong class="block text-rose-900 font-bold">24/7 Emergency Vet Hotline</strong>
+                <span class="text-rose-700 block">Call immediately: <strong>(555) 944-7537</strong></span>
+                <span class="text-xs text-rose-600">On-call triage veterinarian available 365 days a year</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Contact & Concierge Form -->
+        <div class="lg:col-span-7 bg-slate-50 p-8 sm:p-10 rounded-3xl border border-slate-200">
+          <h3 class="text-xl font-bold text-slate-900 mb-2">Send Us a Message or Pet Inquiry</h3>
+          <p class="text-slate-500 text-xs mb-6">Have questions about specific diet allergies, special grooming requirements, or adoption?</p>
+
+          <form id="contact-form" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Your Name</label>
+                <input type="text" required placeholder="Jane Smith" class="w-full px-4 py-3 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-orange-500 focus:border-transparent outline-none bg-white">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Email Address</label>
+                <input type="email" required placeholder="jane@example.com" class="w-full px-4 py-3 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-orange-500 focus:border-transparent outline-none bg-white">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Pet Type & Breed</label>
+                <input type="text" placeholder="e.g. Beagle (Puppy)" class="w-full px-4 py-3 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-orange-500 focus:border-transparent outline-none bg-white">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Topic</label>
+                <select class="w-full px-4 py-3 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-orange-500 focus:border-transparent outline-none bg-white">
+                  <option>Grooming & Spa Inquiry</option>
+                  <option>Veterinary & Vaccinations</option>
+                  <option>Product & Food Recommendation</option>
+                  <option>Adoption Question</option>
+                  <option>Order Support</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Message</label>
+              <textarea rows="4" required placeholder="How can we help your pet thrive today?" class="w-full px-4 py-3 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-orange-500 focus:border-transparent outline-none bg-white"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm uppercase tracking-wider rounded-2xl shadow-cute transition-all active:scale-95">
+              Send Message 🐾
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       FOOTER
+       ========================================================================= -->
+  <footer class="bg-slate-950 text-slate-400 text-xs py-14 border-t border-slate-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-slate-900">
+        
+        <!-- Brand Info -->
+        <div class="lg:col-span-2 space-y-4">
+          <div class="flex items-center gap-3 text-white font-heading text-2xl font-bold">
+            <span class="text-2xl">🐾</span> Whiskers & Wags
+          </div>
+          <p class="text-slate-400 text-xs leading-relaxed max-w-sm">
+            Providing premium organic pet food, compassionate veterinary care, luxury spa treatments, and lifelong love for furry companions since 2018.
+          </p>
+          <div class="flex items-center gap-3 text-lg text-slate-300 pt-2">
+            <a href="#" class="w-9 h-9 rounded-xl bg-slate-900 hover:bg-orange-600 hover:text-white flex items-center justify-center transition-all">🐶</a>
+            <a href="#" class="w-9 h-9 rounded-xl bg-slate-900 hover:bg-orange-600 hover:text-white flex items-center justify-center transition-all">🐱</a>
+            <a href="#" class="w-9 h-9 rounded-xl bg-slate-900 hover:bg-orange-600 hover:text-white flex items-center justify-center transition-all">🦜</a>
+            <a href="#" class="w-9 h-9 rounded-xl bg-slate-900 hover:bg-orange-600 hover:text-white flex items-center justify-center transition-all">🐠</a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Pet Services</h4>
+          <ul class="space-y-2.5">
+            <li><a href="#services-section" class="hover:text-orange-400 transition-colors">Luxury Spa Grooming</a></li>
+            <li><a href="#services-section" class="hover:text-orange-400 transition-colors">Veterinary Health Exams</a></li>
+            <li><a href="#services-section" class="hover:text-orange-400 transition-colors">Vaccinations & Microchips</a></li>
+            <li><a href="#services-section" class="hover:text-orange-400 transition-colors">Daycare & Luxury Hotel</a></li>
+            <li><a href="#services-section" class="hover:text-orange-400 transition-colors">Positive Puppy Academy</a></li>
+          </ul>
+        </div>
+
+        <!-- Shop Categories -->
+        <div>
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Pet Shop</h4>
+          <ul class="space-y-2.5">
+            <li><a href="#shop-section" class="hover:text-orange-400 transition-colors">Grain-Free Kibble</a></li>
+            <li><a href="#shop-section" class="hover:text-orange-400 transition-colors">Freeze-Dried Raw Treats</a></li>
+            <li><a href="#shop-section" class="hover:text-orange-400 transition-colors">Orthopedic Memory Beds</a></li>
+            <li><a href="#shop-section" class="hover:text-orange-400 transition-colors">Interactive Toys</a></li>
+            <li><a href="#shop-section" class="hover:text-orange-400 transition-colors">Organic Flea Defense</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter Signup -->
+        <div>
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Join Pet Club</h4>
+          <p class="text-slate-400 text-xs mb-3">Get 15% off your first order plus free birthday treats for your pet!</p>
+          <form class="newsletter-form space-y-2">
+            <input type="email" required placeholder="Enter your email" class="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:border-orange-500">
+            <button type="submit" class="w-full py-2.5 bg-orange-600 hover:bg-orange-700 text-white font-bold rounded-xl text-xs uppercase tracking-wider transition-colors">
+              Subscribe & Save 15%
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-400 text-[11px]">
+        <div>© 2026 Whiskers & Wags Pet Shop & Wellness Center. All rights reserved.</div>
+        <div class="flex items-center gap-6">
+          <a href="#" class="hover:text-white">Privacy Policy</a>
+          <a href="#" class="hover:text-white">Terms of Service</a>
+          <a href="#" class="hover:text-white">Shipping & Returns</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       DRAWERS: CART, WISHLIST, MOBILE MENU
+       ========================================================================= -->
+
+  <!-- Cart Drawer -->
+  <div id="cart-drawer" class="drawer-backdrop fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex justify-end">
+    <div class="drawer-panel bg-white w-full max-w-md h-full flex flex-col shadow-2xl">
+      
+      <!-- Cart Header -->
+      <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">🛍️</span>
+          <h3 class="font-bold text-slate-900 text-base">Your Shopping Cart</h3>
+          <span class="cart-count-badge bg-orange-100 text-orange-700 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+        </div>
+        <button onclick="UI.closeDrawer('cart-drawer')" class="text-slate-400 hover:text-slate-600 p-1">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Free Shipping Meter -->
+      <div class="p-4 bg-orange-50/70 border-b border-orange-100 text-xs">
+        <div id="cart-free-shipping-text" class="text-slate-700 mb-2">
+          Add <strong>$49.00</strong> more to unlock <strong>FREE Shipping!</strong>
+        </div>
+        <div class="w-full bg-orange-200/60 rounded-full h-2 overflow-hidden">
+          <div id="cart-free-shipping-progress" class="shipping-progress-bar bg-orange-500 h-2 rounded-full" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Cart Items List Container -->
+      <div class="flex-grow overflow-y-auto p-5 space-y-3" id="cart-drawer-items">
+        <!-- Rendered dynamically by UI.updateCartUI() -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="cart-drawer-empty" class="hidden flex-grow flex flex-col items-center justify-center p-8 text-center">
+        <div class="w-20 h-20 bg-orange-50 text-orange-500 rounded-full flex items-center justify-center text-4xl mb-4">🐾</div>
+        <h4 class="font-bold text-slate-800 text-base mb-1">Your cart is empty</h4>
+        <p class="text-xs text-slate-500 max-w-xs mb-6">Discover our healthy organic kibble, delicious treats, and exciting toys!</p>
+        <button onclick="UI.closeDrawer('cart-drawer'); document.getElementById('shop-section').scrollIntoView({behavior: 'smooth'})" class="px-6 py-2.5 bg-orange-600 text-white rounded-xl text-xs font-bold uppercase tracking-wider">
+          Start Shopping
+        </button>
+      </div>
+
+      <!-- Cart Drawer Footer -->
+      <div id="cart-drawer-footer" class="p-5 border-t border-slate-200 bg-slate-50 space-y-4">
+        
+        <!-- Coupon Code Box -->
+        <form id="cart-coupon-form" class="flex gap-2">
+          <input type="text" id="cart-coupon-input" placeholder="Promo code (e.g. PAWSOME15)" class="flex-grow px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-orange-500 uppercase">
+          <button type="submit" class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-bold transition-colors">Apply</button>
+        </form>
+
+        <!-- Totals Breakdown -->
+        <div class="space-y-1.5 text-xs text-slate-600">
+          <div class="flex justify-between">
+            <span>Subtotal:</span>
+            <span id="cart-subtotal-val" class="font-bold text-slate-900">$0.00</span>
+          </div>
+          <div id="cart-discount-row" class="hidden flex justify-between text-emerald-600 font-bold">
+            <span>Discount (Coupon):</span>
+            <span id="cart-discount-val">-$0.00</span>
+          </div>
+          <div class="flex justify-between">
+            <span>Shipping:</span>
+            <span id="cart-shipping-val" class="font-bold text-slate-900">$0.00</span>
+          </div>
+          <div class="flex justify-between">
+            <span>Estimated Tax (8%):</span>
+            <span id="cart-tax-val" class="font-bold text-slate-900">$0.00</span>
+          </div>
+          <div class="flex justify-between text-base font-extrabold text-slate-900 pt-2 border-t border-slate-200">
+            <span>Total:</span>
+            <span id="cart-total-val" class="text-orange-600">$0.00</span>
+          </div>
+        </div>
+
+        <!-- Checkout Action -->
+        <button 
+          type="button" 
+          onclick="UI.openCheckoutModal()"
+          class="w-full py-3.5 bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm uppercase tracking-wider rounded-2xl shadow-cute transition-all active:scale-95 flex items-center justify-center gap-2">
+          <span>Proceed To Checkout</span>
+          <span>🔒</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Wishlist Drawer -->
+  <div id="wishlist-drawer" class="drawer-backdrop fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex justify-end">
+    <div class="drawer-panel bg-white w-full max-w-md h-full flex flex-col shadow-2xl">
+      <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">💖</span>
+          <h3 class="font-bold text-slate-900 text-base">Your Wishlist</h3>
+          <span class="wishlist-count-badge bg-rose-100 text-rose-700 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+        </div>
+        <button onclick="UI.closeDrawer('wishlist-drawer')" class="text-slate-400 hover:text-slate-600 p-1">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="flex-grow overflow-y-auto p-5 space-y-3" id="wishlist-drawer-items">
+        <!-- Rendered by UI.updateWishlistUI() -->
+      </div>
+
+      <div id="wishlist-drawer-empty" class="hidden flex-grow flex flex-col items-center justify-center p-8 text-center">
+        <div class="w-20 h-20 bg-rose-50 text-rose-500 rounded-full flex items-center justify-center text-4xl mb-4">💖</div>
+        <h4 class="font-bold text-slate-800 text-base mb-1">Your wishlist is empty</h4>
+        <p class="text-xs text-slate-500 max-w-xs mb-6">Click the heart icon on any product card to save your favorites!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-nav-drawer" class="drawer-backdrop fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex justify-start">
+    <div class="drawer-panel bg-white w-full max-w-xs h-full flex flex-col shadow-2xl p-6">
+      <div class="flex items-center justify-between pb-6 border-b border-slate-100 mb-6">
+        <div class="flex items-center gap-2 font-heading font-bold text-xl text-slate-900">
+          <span>🐾</span> Whiskers & Wags
+        </div>
+        <button onclick="UI.closeDrawer('mobile-nav-drawer')" class="text-slate-400 hover:text-slate-600">✕</button>
+      </div>
+
+      <nav class="space-y-4 text-base font-bold text-slate-800 flex-grow">
+        <a href="#services-section" onclick="UI.closeDrawer('mobile-nav-drawer')" class="block py-2 hover:text-orange-600">Services & Spa</a>
+        <a href="#shop-section" onclick="UI.closeDrawer('mobile-nav-drawer')" class="block py-2 hover:text-orange-600">Pet Shop</a>
+        <a href="javascript:void(0)" onclick="UI.closeDrawer('mobile-nav-drawer'); UI.startQuiz()" class="block py-2 text-teal-600 font-bold">✨ Pet Care Quiz</a>
+        <a href="#adoption-section" onclick="UI.closeDrawer('mobile-nav-drawer')" class="block py-2 hover:text-orange-600">Adopt a Pet</a>
+        <a href="#reviews-section" onclick="UI.closeDrawer('mobile-nav-drawer')" class="block py-2 hover:text-orange-600">Reviews & Stories</a>
+        <a href="#blog-section" onclick="UI.closeDrawer('mobile-nav-drawer')" class="block py-2 hover:text-orange-600">Pet Care Guides</a>
+        <a href="#contact-section" onclick="UI.closeDrawer('mobile-nav-drawer')" class="block py-2 hover:text-orange-600">Contact & Hours</a>
+      </nav>
+
+      <div class="pt-6 border-t border-slate-100 space-y-3">
+        <button onclick="UI.closeDrawer('mobile-nav-drawer'); UI.openBookingModal()" class="w-full py-3 bg-teal-700 text-white rounded-xl text-xs font-bold uppercase tracking-wider">
+          Book Appointment 📅
+        </button>
+        <a href="tel:5559447537" class="block text-center py-2 text-rose-600 font-bold text-xs">
+          🚨 24/7 Vet: (555) 944-7537
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODALS: QUICK VIEW, BOOKING, ADOPTION, BLOG, QUIZ, CHECKOUT
+       ========================================================================= -->
+
+  <!-- Product Quick View Modal -->
+  <div id="quick-view-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-content bg-white w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl shadow-2xl relative">
+      <button onclick="UI.closeModal('quick-view-modal')" class="absolute top-4 right-4 z-10 w-9 h-9 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-full flex items-center justify-center transition-all">✕</button>
+      <div id="quick-view-content"></div>
+    </div>
+  </div>
+
+  <!-- Service Booking Modal -->
+  <div id="booking-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-content bg-white w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-3xl shadow-2xl relative p-6 md:p-8">
+      <button onclick="UI.closeModal('booking-modal')" class="absolute top-4 right-4 z-10 w-9 h-9 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-full flex items-center justify-center transition-all">✕</button>
+      
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-12 h-12 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center text-2xl">📅</div>
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2 py-0.5 rounded-md">Appointment Scheduling</span>
+          <h2 class="text-2xl font-bold text-slate-900 mt-0.5">Book Pet Care or Spa Service</h2>
+        </div>
+      </div>
+
+      <form id="booking-form" class="space-y-4">
+        <!-- Service Selection -->
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Select Service</label>
+          <select id="booking-service-select" required class="w-full px-4 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 outline-none bg-white">
+            <option value="srv-grooming">Luxury Spa & Master Grooming (From $45)</option>
+            <option value="srv-vet">Veterinary Wellness & Clinic (From $55)</option>
+            <option value="srv-daycare">Paws & Play Daycare / Hotel (From $35)</option>
+            <option value="srv-training">Positive Training Academy (From $60)</option>
+            <option value="srv-aquatic">Aquatic & Exotic Habitat Architecture (From $50)</option>
+          </select>
+        </div>
+
+        <!-- Pet Info -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Pet Name</label>
+            <input type="text" id="booking-pet-name" required placeholder="e.g. Charlie" class="w-full px-4 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Pet Species & Breed</label>
+            <select id="booking-pet-type" class="w-full px-4 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 outline-none bg-white">
+              <option>Dog (Small / Toy)</option>
+              <option>Dog (Medium)</option>
+              <option>Dog (Large / Giant)</option>
+              <option>Cat (Short-hair)</option>
+              <option>Cat (Long-hair / Persian)</option>
+              <option>Bird / Avian</option>
+              <option>Small Critter (Rabbit/Guinea Pig)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Date & Time Slot -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Preferred Date</label>
+            <input type="date" id="booking-date" required class="w-full px-4 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Time Slot</label>
+            <select id="booking-time" class="w-full px-4 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 outline-none bg-white">
+              <option>Morning (09:00 AM - 11:30 AM)</option>
+              <option>Mid-Day (12:00 PM - 02:30 PM)</option>
+              <option>Afternoon (03:00 PM - 05:30 PM)</option>
+              <option>Evening (06:00 PM - 07:30 PM)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Owner Details -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Your Full Name</label>
+            <input type="text" id="booking-owner-name" required placeholder="Jane Doe" class="w-full px-4 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Phone Number</label>
+            <input type="tel" id="booking-phone" required placeholder="(555) 000-0000" class="w-full px-4 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 outline-none">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Special Care Instructions or Sensitivities</label>
+          <textarea id="booking-notes" rows="2" placeholder="e.g. Sensitive ears, afraid of loud blowers, allergy to chicken..." class="w-full px-4 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 outline-none"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm uppercase tracking-wider rounded-2xl shadow-md transition-all active:scale-95">
+          Confirm Appointment 📅
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Pet Care Quiz Modal -->
+  <div id="quiz-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-content bg-white w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl shadow-2xl relative">
+      <button onclick="UI.closeModal('quiz-modal')" class="absolute top-4 right-4 z-10 w-9 h-9 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-full flex items-center justify-center transition-all">✕</button>
+      <div id="quiz-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Adoption Inquiry Modal -->
+  <div id="adoption-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-content bg-white w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl shadow-2xl relative">
+      <button onclick="UI.closeModal('adoption-modal')" class="absolute top-4 right-4 z-10 w-9 h-9 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-full flex items-center justify-center transition-all">✕</button>
+      <div id="adoption-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Blog Reader Modal -->
+  <div id="blog-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-content bg-white w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl shadow-2xl relative">
+      <button onclick="UI.closeModal('blog-modal')" class="absolute top-4 right-4 z-10 w-9 h-9 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-full flex items-center justify-center transition-all">✕</button>
+      <div id="blog-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Simulated Checkout Modal -->
+  <div id="checkout-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-content bg-white w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl shadow-2xl relative">
+      <div id="checkout-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container"></div>
+
+  <!-- Application Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
